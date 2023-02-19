@@ -19,3 +19,5 @@ negative numbers don't kill the snake positive numbers do
 extern char snakepos[2][2]; //Position of head[0] and tail[1]
 
 void movesnake (int direction); //moves the snake in the specified direction
+
+extern int game_over;
