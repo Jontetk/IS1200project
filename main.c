@@ -1,5 +1,5 @@
 //#include <pic32mx.h>
-#include "snake_2d.h"
+#include "snek_2d.h"
 #include <stdio.h>
 
 
