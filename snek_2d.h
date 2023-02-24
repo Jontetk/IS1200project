@@ -1,6 +1,6 @@
 void initsnake(void);
 
-extern char game_array[32][8]; //Position of objects to be drawn on the screen [x ↑],[y →] Check snek_2d.h for more details
+extern char game_array[32][8]; //Position of objects to be drawn on the screen [x →],[y ↑] Check snek_2d.h for more details
 /*
 number meaning in gamearray 
 
