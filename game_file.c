@@ -1,4 +1,3 @@
-//#include <pic32mx.h>
 #include "snek_2d.h"
 #include <stdlib.h>
 #include <pic32mx.h>
