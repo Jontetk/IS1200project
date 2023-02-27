@@ -1,4 +1,6 @@
 #include "snek_2d.h"
+#include <pic32mx.h> // include chiptkit definitions
+
 
 void initialize_buttons_and_timers(void){
     //TODO INITIALIZE INPUTS & CLOCK AND INTERRUPTS RELATED TO THEM
