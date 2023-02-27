@@ -56,7 +56,7 @@ void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pa
 
 void movesnake (int direction); //moves the snake in the specified direction
 
-void move_block_placer(int direction)
+void move_block_placer(int direction);
 
 void initsnake(void);
 
