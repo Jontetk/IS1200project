@@ -30,9 +30,33 @@ extern int blockPattern[];
 
 extern int blockplacerPattern[];
 
+extern int oneclearPattern[];
+
+extern int oldtaildirection;
+
+extern int tail1Pattern[];
+
+extern int tail2Pattern[];
+
+extern int tail3Pattern[];
+
+extern int tail4Pattern[];
+
+extern int tail5Pattern[];
+
+extern int tail6Pattern[];
+
+void draw_objects (int draw_snake);
+
+void animate_snake(void);
+
 void display_four_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode);
 
+void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode);
+
 void movesnake (int direction); //moves the snake in the specified direction
+
+void move_block_placer(int direction)
 
 void initsnake(void);
 

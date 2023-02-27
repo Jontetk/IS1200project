@@ -3,9 +3,11 @@
 #include <stdlib.h>
 #include <stdio.h>
 
+
+int oldtaildirection;
 char blockplacepos[2]; 
 char snakepos[2][2];
-char oldsnakepos[2][2]
+char oldsnakepos[2][2];
 char game_array[32][8];
 int game_over;
 void clear_board (void) {
@@ -20,7 +22,7 @@ void generate_food(void) {
     srand(TMR2);
     int randx = rand() % 31;
     int randy = rand() % 7;
-    while(game_array[randx][randy] != 0){
+    while(game_array[randx][randy] != 0 && randx != oldsnakepos[1][0] && randy != oldsnakepos[1][1]){
         int randx = rand() % 31;
         int randy = rand() % 7;
     }
@@ -32,7 +34,7 @@ generate_block_placer(void) {
     srand(TMR2);
     int randx = rand() % 31;
     int randy = rand() % 7;
-    while(game_array[randx][randy] != 0){
+    while(game_array[randx][randy] != 0 && randx != oldsnakepos[1][0] && randy != oldsnakepos[1][1]){
         int randx = rand() % 31;
         int randy = rand() % 7;
     }
@@ -56,6 +58,7 @@ void initsnake (void){
     snakepos[1][1] = 4;
     generate_food();
     generate_block_placer();
+    draw_objects(1);
 
 
 }
@@ -129,10 +132,11 @@ void checkobstacles (char obstloc[]){
 }
 
 void movesnake (int direction){
-    oldsnakepos[0][0] = snakepos[0][0]
-    oldsnakepos[0][1] = snakepos[0][1]
-    oldsnakepos[1][0] = snakepos[1][0]
-    oldsnakepos[1][1] = snakepos[1][1] 
+    oldtaildirection = game_array[snakepos[1][0]][snakepos[1][1]];
+    oldsnakepos[0][0] = snakepos[0][0];
+    oldsnakepos[0][1] = snakepos[0][1];
+    oldsnakepos[1][0] = snakepos[1][0];
+    oldsnakepos[1][1] = snakepos[1][1];
 
     char obstlocation[2];
     if (direction == 1) {
@@ -298,6 +302,7 @@ void move_block_placer(int direction) {
 
             }
         }
+    
         else {
             obstlocation[1] = blockplacepos[1];
             obstlocation[0] = obstlocation[0]+1;
@@ -307,6 +312,8 @@ void move_block_placer(int direction) {
                 game_array[blockplacepos[0]+1][blockplacepos[1]] = -2;
                 blockplacepos[0] = blockplacepos[0]+1;
 
+            }
+        }
     }
     else if (direction == 3) {
         if (blockplacepos[1] == 7) {
@@ -355,9 +362,10 @@ void move_block_placer(int direction) {
                 game_array[blockplacepos[0]][blockplacepos[1]] = 0;
                 game_array[blockplacepos[0]-1][blockplacepos[1]] = -2;
                 blockplacepos[0] = blockplacepos[0]-1;
-    }
+                }
+        }
     
+    }
 }
-
 
 
