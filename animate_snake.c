@@ -1,4 +1,5 @@
 #include "snek_2d.h"
+#include <pic32mx.h>
 int animated_times = 3;
 
 void animate_tail(void) {
@@ -151,8 +152,10 @@ void animate_snake(void) {
 }
 
 void draw_objects (int draw_snake) {
-    for (int gamex = 0; gamex < 32; gamex++) {
-        for (int gamey = 0; gamey < 8; gamey++) {   
+    int gamex;
+    int gamey;
+    for (gamex = 0; gamex < 32; gamex++) {
+        for (gamey = 0; gamey < 8; gamey++) {   
              if (game_array[gamex][gamey] == 5) 
                 display_four_by_four_pattern(gamex*4,gamey*4,blockPattern,0);
 

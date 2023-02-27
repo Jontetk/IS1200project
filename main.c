@@ -1,18 +1,19 @@
 //#include <pic32mx.h>
 #include "snek_2d.h"
 #include <stdio.h>
+#include <pic32mx.h>
 int p1direction = 2;
 int p2direction = 0;
 int clocktimeouts = 0;
 int difficuilty = 10;
-void update(void) {
+int update(void) {
 	movesnake(p1direction);
 	if (game_over == 1) {
 		return 0;
 	}
 	while (clocktimeouts <= 4*difficuilty) {
 		if(TMR2 == 31250) {
-			clocktimeouts++
+			clocktimeouts += 1;
 			TMR2 = 0;
 		}
 		if (clocktimeouts%difficuilty == 0 &&  clocktimeouts != 0){		
@@ -34,7 +35,7 @@ int main(void) {
 	int update_return = 1;
 	while (update_return == 1){
 		if(TMR2 == 31250) {
-			clocktimeouts++
+			clocktimeouts += 1;
 			TMR2 = 0;
 		}
 		if (clocktimeouts == difficuilty) {

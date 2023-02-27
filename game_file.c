@@ -1,7 +1,7 @@
 //#include <pic32mx.h>
 #include "snek_2d.h"
 #include <stdlib.h>
-#include <stdio.h>
+#include <pic32mx.h>
 
 
 int oldtaildirection;
@@ -11,8 +11,10 @@ char oldsnakepos[2][2];
 char game_array[32][8];
 int game_over;
 void clear_board (void) {
-    for (int i = 0; i < 32; i++){
-        for (int j = 0; i < 8; i++)
+    int i;
+    int j;
+    for (i = 0; i < 32; i++){
+        for (j = 0; i < 8; i++)
             game_array[i][j] = 0;
     }
 
@@ -23,8 +25,8 @@ void generate_food(void) {
     int randx = rand() % 31;
     int randy = rand() % 7;
     while(game_array[randx][randy] != 0 && randx != oldsnakepos[1][0] && randy != oldsnakepos[1][1]){
-        int randx = rand() % 31;
-        int randy = rand() % 7;
+        randx = rand() % 31;
+        randy = rand() % 7;
     }
     game_array[randx][randy] = -1;
 
@@ -35,8 +37,8 @@ generate_block_placer(void) {
     int randx = rand() % 31;
     int randy = rand() % 7;
     while(game_array[randx][randy] != 0 && randx != oldsnakepos[1][0] && randy != oldsnakepos[1][1]){
-        int randx = rand() % 31;
-        int randy = rand() % 7;
+        randx = rand() % 31;
+        randy = rand() % 7;
     }
     game_array[randx][randy] = -2;
     blockplacepos[0] = randx;
@@ -49,8 +51,8 @@ generate_block_placer(void) {
 
 void initsnake (void){
     game_over = 0;
-
-    for (int i = 14; i <= 17; i++)
+    int i;
+    for (i = 14; i <= 17; i++)
         game_array[i][4] = 2;
     snakepos[0][0] = 17;
     snakepos[0][1] = 4;

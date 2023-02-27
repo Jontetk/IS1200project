@@ -1,0 +1,4 @@
+animate_snake.c.o: animate_snake.c snek_2d.h \
+ /opt/mcb32tools/include/pic32mx.h
+animate_snake.c snek_2d.h :
+ /opt/mcb32tools/include/pic32mx.h :

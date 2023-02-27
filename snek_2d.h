@@ -50,7 +50,7 @@ void draw_objects (int draw_snake);
 
 void animate_snake(void);
 
-void display_four_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode);
+void display_four_by_four_pattern(int displaypatternx,int displaypatterny,  int pattern[], int mode);
 
 void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode);
 

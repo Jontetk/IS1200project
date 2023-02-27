@@ -1,0 +1,4 @@
+inputs_and_clocks.c.o: inputs_and_clocks.c snek_2d.h \
+ /opt/mcb32tools/include/pic32mx.h
+inputs_and_clocks.c snek_2d.h :
+ /opt/mcb32tools/include/pic32mx.h :
