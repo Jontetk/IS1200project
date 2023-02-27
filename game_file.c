@@ -46,13 +46,13 @@ void initsnake (void){
 void movetail (void) {       
         
         if (game_array[snakepos[1][0]][snakepos[1][1]] == 1) {
-            if (snakepos[1][1] == 7) {
+            if (snakepos[1][1] == 0) {
                 game_array[snakepos[1][0]][snakepos[1][1]] =0;
-                snakepos[1][1] = 0;                
+                snakepos[1][1] = 7;                
             }
             else {
             game_array[snakepos[1][0]][snakepos[1][1]] =0;
-            snakepos[1][1] = snakepos[1][1]+1;
+            snakepos[1][1] = snakepos[1][1]-1;
             }
         }
         else if (game_array[snakepos[1][0]][snakepos[1][1]] == 2) {
@@ -68,13 +68,13 @@ void movetail (void) {
             }
         }
         else if (game_array[snakepos[1][0]][snakepos[1][1]] == 3) {
-            if (snakepos[1][1] == 0) {
+            if (snakepos[1][1] == 7) {
                 game_array[snakepos[1][0]][snakepos[1][1]] =0;
-                snakepos[1][1] = 7;                
+                snakepos[1][1] = 0;                
             }
             else {
             game_array[snakepos[1][0]][snakepos[1][1]] =0;
-            snakepos[1][1] = snakepos[1][1]-1;
+            snakepos[1][1] = snakepos[1][1]+1;
             }
         }
         else if (game_array[snakepos[1][0]][snakepos[1][1]] == 4) {
@@ -114,25 +114,25 @@ void movesnake (int direction){
     if (direction == 1) {
         if (game_array[snakepos[0][0]][snakepos[0][1]] == 3)
             movesnake(3);
-        else if (snakepos[0][1] == 7) {
+        else if (snakepos[0][1] == 0) {
             game_array[snakepos[0][0]][snakepos[0][1]] = 1;
             obstlocation[0] = snakepos[0][0];
-            obstlocation[1] = 0;
+            obstlocation[1] = 7;
             checkobstacles(obstlocation);
             if (game_over == 0) {
-                game_array[snakepos[0][0]][0] = 1;
-                snakepos[0][1] = 0;
+                game_array[snakepos[0][0]][7] = 1;
+                snakepos[0][1] = 7;
 
             }
         }
         else {
             game_array[snakepos[0][0]][snakepos[0][1]] = 1;
             obstlocation[0] = snakepos[0][0];
-            obstlocation[1] = snakepos[0][1]+1;
+            obstlocation[1] = snakepos[0][1]-1;
             checkobstacles(obstlocation);
             if (game_over == 0) {
-                game_array[snakepos[0][0]][snakepos[0][1]+1] = 1;
-                snakepos[0][1] = snakepos[0][1]+1;
+                game_array[snakepos[0][0]][snakepos[0][1]-1] = 1;
+                snakepos[0][1] = snakepos[0][1]-1;
             }
         }        
 
@@ -168,24 +168,24 @@ void movesnake (int direction){
     else if (direction == 3) {
         if (game_array[snakepos[0][0]][snakepos[0][1]] == 1)
             movesnake(1);
-        else if (snakepos[0][1] == 0) {
+        else if (snakepos[0][1] == 7) {
             game_array[snakepos[0][0]][snakepos[0][1]] = 3;
             obstlocation[0] = snakepos[0][0];
-            obstlocation[1] = 7;
+            obstlocation[1] = 0;
             checkobstacles(obstlocation);
             if (game_over == 0) {
-                game_array[snakepos[0][0]][7] = 3;
-                snakepos[0][1] = 7;
+                game_array[snakepos[0][0]][0] = 3;
+                snakepos[0][1] = 0;
             }
         }
         else {
             game_array[snakepos[0][0]][snakepos[0][1]] = 3;
             obstlocation[0] = snakepos[0][0];
-            obstlocation[1] = snakepos[0][1]-1;
+            obstlocation[1] = snakepos[0][1]+1;
             checkobstacles(obstlocation);
             if (game_over == 0) {
-                game_array[snakepos[0][0]][snakepos[0][1]-1] = 3;
-                snakepos[0][1] = snakepos[0][1]-1;
+                game_array[snakepos[0][0]][snakepos[0][1]+1] = 3;
+                snakepos[0][1] = snakepos[0][1]+1;
             }
 
         }
