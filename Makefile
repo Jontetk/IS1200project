@@ -14,7 +14,7 @@ LINKSCRIPT	:= p$(shell echo "$(DEVICE)" | tr '[:upper:]' '[:lower:]').ld
 # Compiler and linker flags
 CFLAGS		+= -ffreestanding -march=mips32r2 -msoft-float -Wa,-msoft-float
 ASFLAGS		+= -msoft-float
-LDFLAGS		+= -T $(LINKSCRIPT)
+LDFLAGS		+= -T $(LINKSCRIPT) -lc
 
 # Filenames
 ELFFILE		= $(PROGNAME).elf
@@ -24,6 +24,7 @@ HEXFILE		= $(PROGNAME).hex
 CFILES          = $(wildcard *.c)
 ASFILES         = $(wildcard *.S)
 SYMSFILES	= $(wildcard *.syms)
+
 
 # Object file names
 OBJFILES        = $(CFILES:.c=.c.o)

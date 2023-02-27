@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <pic32mx.h>
 
-
+void *stdout = (void *) 0;
 int oldtaildirection;
 char blockplacepos[2]; 
 char snakepos[2][2];

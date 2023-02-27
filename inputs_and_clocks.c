@@ -8,7 +8,6 @@ void initialize_buttons_and_timers(void){
     // INITIALIZE EXTERNAL INPUTS for Player inputs
     // OC1 to OC4 corresponds RD[0-3]
     // set the oc[1-4] to digital 
-    ANSELSET = 1011001 <<3;
     TRISDSET = 0b1111 <<0;
     //switches[1-3] correspond to RD[8-10]
     TRISDSET = 0b111 <<8;
