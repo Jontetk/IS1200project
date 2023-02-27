@@ -9,6 +9,13 @@ int foodPattern[] = {0b0110,0b1111, 0b1101, 0b0110};
 int clearPattern[] = {0b0000,0b0000,0b0000,0b0000};
 int blockPattern[] ={0b1111,0b1111,0b1111,0b1111};
 int blockplacerPattern[] = {0b1111,0b1001,0b1001,0b1111};
+int oneclearPattern[] = {0b0000};
+int tail1Pattern[] = {0b0001,0b0001,0b0001,0b0001};
+int tail2Pattern[] = {0b0011,0b0011,0b0011,0b0011};
+int tail3Pattern[] = {0b0111,0b0111,0b0111,0b0111};
+int tail4Pattern[] = {0b1000,0b1000,0b1000,0b1000};
+int tail5Pattern[] = {0b1100,0b1100,0b1100,0b1100};
+int tail6Pattern[] = {0b1110,0b1110,0b1110,0b1110};
 
  //512 bytes are in display rom total as 128*32/8 = 512
 
@@ -387,7 +394,9 @@ void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[
 /*
 Similar to display pattern but only draws 4x4 areas. 
 */
-void display_four_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode){
+void display_four_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode) {
+	int coordTopLeft[] = {displaypatternx,displaypatterny};
+	
 	if(coordTopLeft[0] == 0)
 		coordTopLeft[0] == 0; 
 
@@ -397,8 +406,15 @@ void display_four_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode)
 
 }
 
+void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode) {
+	int coordTopLeft[] = {displaypatternx,displaypatterny};
+	
+	if(coordTopLeft[0] == 0)
+		coordTopLeft[0] == 0; 
 
 
+	int coordBottomRight[] = {coordTopLeft[0]+3, coordTopLeft[1]};
+	display_pattern(coordTopLeft, coordBottomRight, pattern, mode);
 
 
-
+}
