@@ -2,11 +2,10 @@
 #include "snek_2d.h"
 #include <stdlib.h>
 #include <stdio.h>
-#include <time.h>
 
-
- 
+char blockplacepos[2]; 
 char snakepos[2][2];
+char oldsnakepos[2][2]
 char game_array[32][8];
 int game_over;
 void clear_board (void) {
@@ -18,7 +17,7 @@ void clear_board (void) {
 
 }
 void generate_food(void) {
-    srand(time(NULL));
+    srand(TMR2);
     int randx = rand() % 31;
     int randy = rand() % 7;
     while(game_array[randx][randy] != 0){
@@ -29,6 +28,22 @@ void generate_food(void) {
 
 
 }
+generate_block_placer(void) {
+    srand(TMR2);
+    int randx = rand() % 31;
+    int randy = rand() % 7;
+    while(game_array[randx][randy] != 0){
+        int randx = rand() % 31;
+        int randy = rand() % 7;
+    }
+    game_array[randx][randy] = -2;
+    blockplacepos[0] = randx;
+    blockplacepos[1] = randy;
+
+
+}
+
+
 
 void initsnake (void){
     game_over = 0;
@@ -40,6 +55,7 @@ void initsnake (void){
     snakepos[1][0] = 14;
     snakepos[1][1] = 4;
     generate_food();
+    generate_block_placer();
 
 
 }
@@ -94,6 +110,10 @@ void movetail (void) {
 void checkobstacles (char obstloc[]){
     if (game_array[obstloc[0]][obstloc[1]] != -1)
         movetail();
+    else if (game_array[obstloc[0]][obstloc[1]] == -2){
+        generate_block_placer();
+    }
+
     else {
         generate_food();
     }
@@ -108,8 +128,12 @@ void checkobstacles (char obstloc[]){
 
 }
 
-
 void movesnake (int direction){
+    oldsnakepos[0][0] = snakepos[0][0]
+    oldsnakepos[0][1] = snakepos[0][1]
+    oldsnakepos[1][0] = snakepos[1][0]
+    oldsnakepos[1][1] = snakepos[1][1] 
+
     char obstlocation[2];
     if (direction == 1) {
         if (game_array[snakepos[0][0]][snakepos[0][1]] == 3)
@@ -225,6 +249,115 @@ void movesnake (int direction){
 
 }
 
+int checkblockobstacles (char obstloc[]){
+    if (game_array[obstloc[0]][obstloc[1]] != 0 || (obstloc[0] == oldsnakepos[1][0]&& obstloc[1]== oldsnakepos[1][1])) 
+        return 0;
+    else 
+        return 1;
+        
+}
+void move_block_placer(int direction) {
+    char obstlocation[2];
+    int obstacle;
+
+    if (direction == 1) {
+        if (blockplacepos[1] == 0) {
+            obstlocation[0] = blockplacepos[0];
+            obstlocation[1] = 7;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[blockplacepos[0]][0] = 0;
+                game_array[blockplacepos[0]][7] = -2;
+                blockplacepos[1] = 7;
+
+            }
+        }
+        else {
+            obstlocation[0] = blockplacepos[0];
+            obstlocation[1] = obstlocation[1]-1;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[blockplacepos[0]][blockplacepos[1]] = 0;
+                game_array[blockplacepos[0]][blockplacepos[1]-1] = -2;
+                blockplacepos[1] = blockplacepos[1]-1;
+
+            }
+
+
+        }
+    }
+    else if (direction == 2) {
+        if (blockplacepos[0] == 31) {
+            obstlocation[1] = blockplacepos[1];
+            obstlocation[0] = 0;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[31][blockplacepos[1]] = 0;
+                game_array[0][blockplacepos[1]] = -2;
+                blockplacepos[0] = 0;
+
+            }
+        }
+        else {
+            obstlocation[1] = blockplacepos[1];
+            obstlocation[0] = obstlocation[0]+1;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[blockplacepos[0]][blockplacepos[1]] = 0;
+                game_array[blockplacepos[0]+1][blockplacepos[1]] = -2;
+                blockplacepos[0] = blockplacepos[0]+1;
+
+    }
+    else if (direction == 3) {
+        if (blockplacepos[1] == 7) {
+            obstlocation[0] = blockplacepos[0];
+            obstlocation[1] = 0;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[blockplacepos[0]][7] = 0;
+                game_array[blockplacepos[0]][0] = -2;
+                blockplacepos[1] = 0;
+
+            }
+        }
+        else {
+            obstlocation[0] = blockplacepos[0];
+            obstlocation[1] = obstlocation[1]+1;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[blockplacepos[0]][blockplacepos[1]] = 0;
+                game_array[blockplacepos[0]][blockplacepos[1]+1] = -2;
+                blockplacepos[1] = blockplacepos[1]+1;
+
+            }
+
+
+        }
+
+    }
+    else if (direction == 4) {
+        if (blockplacepos[0] == 0) {
+            obstlocation[1] = blockplacepos[1];
+            obstlocation[0] = 31;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[0][blockplacepos[1]] = 0;
+                game_array[31][blockplacepos[1]] = -2;
+                blockplacepos[0] = 31;
+
+            }
+        }
+        else {
+            obstlocation[1] = blockplacepos[1];
+            obstlocation[0] = obstlocation[0]-1;
+            obstacle = checkblockobstacles(obstlocation);
+            if (obstacle == 1) {
+                game_array[blockplacepos[0]][blockplacepos[1]] = 0;
+                game_array[blockplacepos[0]-1][blockplacepos[1]] = -2;
+                blockplacepos[0] = blockplacepos[0]-1;
+    }
+    
+}
 
 
 
