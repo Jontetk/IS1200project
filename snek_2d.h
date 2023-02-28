@@ -68,6 +68,8 @@ void move_block_placer(int direction);
 
 void initsnake(void);
 
+void clear_board(void);
+
 void initialize_buttons_and_timers(void);
 
 int get_player_one(void);

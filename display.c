@@ -395,22 +395,27 @@ void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[
 Similar to display pattern but only draws 4x4 areas. 
 */
 void display_four_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode) {
-	int coordTopLeft[] = {displaypatternx,displaypatterny};
+	int coordTopLeft[2];
+	coordTopLeft[0] = displaypatternx;
+	coordTopLeft[1] = displaypatterny;
 	
 
 
-	int coordBottomRight[] = {coordTopLeft[0]+3, coordTopLeft[1]+3};
+	int coordBottomRight[2];
+	coordBottomRight[0] = coordTopLeft[0]+3;
+	coordBottomRight[1] = coordTopLeft[1]+3;
 	display_pattern(coordTopLeft, coordBottomRight, pattern, mode);
 
 }
 
 void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode) {
-	int coordTopLeft[] = {displaypatternx,displaypatterny};
-	
+	int coordTopLeft[2];
+	coordTopLeft[0] = displaypatternx;
+	coordTopLeft[1] = displaypatterny;
 
-
-
-	int coordBottomRight[] = {coordTopLeft[0]+3, coordTopLeft[1]};
+	int coordBottomRight[2];
+	coordBottomRight[0] = coordTopLeft[0]+3;
+	coordBottomRight[1] = coordTopLeft[1];
 	display_pattern(coordTopLeft, coordBottomRight, pattern, mode);
 
 

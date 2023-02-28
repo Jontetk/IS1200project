@@ -9,7 +9,7 @@ char snakepos[2][2];
 char oldsnakepos[2][2];
 char game_array[32][8];
 int game_over;
-void clear_board (void) {
+void clear_board(void) {
     int i;
     int j;
     for (i = 0; i < 32; i++){
@@ -49,6 +49,7 @@ generate_block_placer(void) {
 
 
 void initsnake (void){
+
     game_over = 0;
     int i;
     for (i = 14; i <= 17; i++)

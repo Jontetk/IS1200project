@@ -48,6 +48,7 @@ int update(void) {
 int main(void) {
 	initialize_display();
 	initialize_buttons_and_timers();
+	clear_board();
 	initsnake();
 	
 	int update_return = 1;
