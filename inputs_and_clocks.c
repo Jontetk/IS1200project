@@ -3,6 +3,9 @@
 
 
 void initialize_buttons_and_timers(void){
+
+     AD1PCFG = 0xFFFF;// set all ins to digital
+
     //TODO INITIALIZE INPUTS & CLOCK AND INTERRUPTS RELATED TO THEM
 
     // INITIALIZE EXTERNAL INPUTS for Player inputs
@@ -20,7 +23,7 @@ void initialize_buttons_and_timers(void){
    
 
     // INITIALIZE TIMER
-    //T2CON = 0x70; // stop timer 
+    T2CON = 0x70; // stop timer 
     // set prescale to 1:256
     TMR2 = 0x0; // clear timer register
     //PR2 = 0x7A12; // Clock period (timeout) set to 31250 

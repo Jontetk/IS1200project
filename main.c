@@ -7,6 +7,8 @@ int p2direction = 0;
 int clocktimeouts = 0;
 int difficuilty = 10;
 
+
+
 void user_isr (void){
 	T2CON = 0x0060; //Pause the timer
 	p1direction = get_player_one();
@@ -44,6 +46,10 @@ int update(void) {
 
 
 int main(void) {
+	initialize_display();
+	initialize_buttons_and_timers();
+	initsnake();
+	
 	int update_return = 1;
 	while (update_return == 1){
 		if(TMR2 == 31250) {
