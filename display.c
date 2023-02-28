@@ -186,7 +186,7 @@ uint8_t spi_send_recv(uint8_t data) {
 	return SPI2BUF;
 }
 
-void display_init() {
+void display_init(void) {
 	DISPLAY_COMMAND_DATA_PORT &= ~DISPLAY_COMMAND_DATA_MASK;
 	delay(10);
 	DISPLAY_VDD_PORT &= ~DISPLAY_VDD_MASK;
@@ -217,7 +217,7 @@ void display_init() {
 }
 
 
-void display_image() {
+void display_image(void) {
 	int i, j, k;
 	int c;
 	for(i = 0; i < 4; i++) {
@@ -249,7 +249,7 @@ void display_string(int line, char *s) {
 		} else
 			textbuffer[line][i] = ' ';
 }
-void display_string_update() {
+void display_string_update(void) {
 	int i, j, k;
 	int c;
 	for(i = 0; i < 4; i++) {
@@ -397,8 +397,6 @@ Similar to display pattern but only draws 4x4 areas.
 void display_four_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode) {
 	int coordTopLeft[] = {displaypatternx,displaypatterny};
 	
-	if(coordTopLeft[0] == 0)
-		coordTopLeft[0] == 0; 
 
 
 	int coordBottomRight[] = {coordTopLeft[0]+3, coordTopLeft[1]+3};
@@ -409,8 +407,7 @@ void display_four_by_four_pattern(int displaypatternx,int displaypatterny, int p
 void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode) {
 	int coordTopLeft[] = {displaypatternx,displaypatterny};
 	
-	if(coordTopLeft[0] == 0)
-		coordTopLeft[0] == 0; 
+
 
 
 	int coordBottomRight[] = {coordTopLeft[0]+3, coordTopLeft[1]};

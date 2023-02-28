@@ -34,7 +34,7 @@ void initialize_buttons_and_timers(void){
     INTCONSET = 0b1 <<4;  // set to trigger at rising edge
     IPCSET(4) = (0x7 << 2 | 0x2) << 24; //Priority and subpriority
     IFSCLR(0) = 0b1<<19; 
-
+    asm volatile("ei"); // Enable interrupts
      
 }
 

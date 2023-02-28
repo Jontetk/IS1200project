@@ -6,6 +6,17 @@ int p1direction = 2;
 int p2direction = 0;
 int clocktimeouts = 0;
 int difficuilty = 10;
+
+void user_isr (void){
+	T2CON = 0x0060; //Pause the timer
+	p1direction = get_player_one();
+	p2direction = get_player_two();
+	T2CON = 0x8060; //Start the timer
+
+}
+
+
+
 int update(void) {
 	movesnake(p1direction);
 	if (game_over == 1) {
@@ -20,6 +31,7 @@ int update(void) {
 			move_block_placer(p2direction);
 			animate_snake();
 			draw_objects(0);
+			display_image();
 		}
 
 

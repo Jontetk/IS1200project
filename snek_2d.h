@@ -54,6 +54,14 @@ void display_four_by_four_pattern(int displaypatternx,int displaypatterny,  int 
 
 void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode);
 
+void initialize_display(void);
+
+void display_image(void);
+
+void display_string(int line, char *s);
+
+void display_string_update(void);
+
 void movesnake (int direction); //moves the snake in the specified direction
 
 void move_block_placer(int direction);

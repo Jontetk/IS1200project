@@ -60,6 +60,7 @@ void initsnake (void){
     generate_food();
     generate_block_placer();
     draw_objects(1);
+    display_image();
 
 
 }

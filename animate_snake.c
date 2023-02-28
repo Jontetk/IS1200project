@@ -89,13 +89,15 @@ void animate_snake(void) {
 
             
         if (animated_times > 0){
-            display_four_by_four_pattern(snakepos[0][0]*4+animated_times,snakepos[0][1]*4,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4+animated_times,snakepos[0][1]*4,blockPattern,0);
+            
             animated_times--;
         }
         else if (animated_times == 0) {
-            display_four_by_four_pattern(snakepos[0][0]*4+animated_times,snakepos[0][1]*4,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4+animated_times,snakepos[0][1]*4,blockPattern,0);
+            
             animated_times = 3;
         }
 
@@ -104,14 +106,16 @@ void animate_snake(void) {
 
             
         if (animated_times > 0){
-            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4-animated_times,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4-animated_times,blockPattern,0);
+            
             animated_times--;
         }
 
         else if (animated_times == 0) {
-            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4-animated_times,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4-animated_times,blockPattern,0);
+
             animated_times = 3;
         }
 
@@ -120,13 +124,15 @@ void animate_snake(void) {
 
             
         if (animated_times > 0){
-            display_four_by_four_pattern(snakepos[0][0]*4-animated_times,snakepos[0][1]*4,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4-animated_times,snakepos[0][1]*4,blockPattern,0);
+
             animated_times--;
         }
         else if (animated_times == 0) {
-            display_four_by_four_pattern(snakepos[0][0]*4-animated_times,snakepos[0][1]*4,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4-animated_times,snakepos[0][1]*4,blockPattern,0);
+            
             animated_times = 3;
         }
 
@@ -135,14 +141,16 @@ void animate_snake(void) {
 
             
         if (animated_times > 0){
-            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4+animated_times,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4+animated_times,blockPattern,0);
+            
             animated_times--;
         }
 
         else if (animated_times == 0) {
-            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4+animated_times,blockPattern,0);
             animate_tail();
+            display_four_by_four_pattern(snakepos[0][0]*4,snakepos[0][1]*4+animated_times,blockPattern,0);
+            
             animated_times = 3;
         }
 
