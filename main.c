@@ -33,6 +33,7 @@ int update(void) {
 		}
 		if (clocktimeouts == difficuilty){		
 			move_block_placer(p2direction);
+			p2direction = 0;
 			animate_snake();
 			draw_objects(0);
 			display_image();
