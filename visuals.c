@@ -119,8 +119,8 @@ void display_one_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode){
 
 
 	int coordBottomRight[2];
-	coordBottomRight[0] = coordTopLeft[0]+3;
-	coordBottomRight[1] = coordTopLeft[1];
+	coordBottomRight[0] = coordTopLeft[0];
+	coordBottomRight[1] = coordTopLeft[1]+3;
 	display_pattern(coordTopLeft, coordBottomRight, pattern, mode);
 
 }
