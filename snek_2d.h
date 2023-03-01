@@ -1,3 +1,5 @@
+#ifndef snek_2d_h
+#define snek_2d_h
 extern char game_array[32][8]; //Position of objects to be drawn on the screen [x →],[y ↑] Check snek_2d.h for more details
 /*
 number meaning in gamearray 
@@ -46,6 +48,8 @@ extern int tail5Pattern[];
 
 extern int tail6Pattern[];
 
+void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[],int mode);
+
 void draw_objects (int draw_snake);
 
 void animate_snake(void);
@@ -75,3 +79,5 @@ void initialize_buttons_and_timers(void);
 int get_player_one(void);
 
 int get_player_two(void);
+
+#endif
