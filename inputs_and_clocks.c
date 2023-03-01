@@ -23,12 +23,14 @@ void initialize_buttons_and_timers(void){
    
 
     // INITIALIZE TIMER
-    T2CON = 0x70; // stop timer 
+    T2CON = 0x60; // stop timer 
     // set prescale to 1:256
     TMR2 = 0x0; // clear timer register
     //PR2 = 0x7A12; // Clock period (timeout) set to 31250 
     T2CON = 0x8060;
     //Start the timer & set prescale to 1:64
+
+    TRISECLR = 0xFF;
 
 
     // INITALIZE INTERRUPTS

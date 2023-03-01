@@ -23,7 +23,7 @@
 
 /*Local variabels*/
 char textbuffer[4][16];
-uint8_t displayBuffer[512]; 
+unsigned char displayBuffer[512]; 
 static const uint8_t const font[] = {
 	0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
@@ -255,7 +255,7 @@ void display_string_update() {
 	}
 }
 
-int initialize_display(void) {
+void initialize_display(void) {
 	/* Set up peripheral bus clock */
 	OSCCON &= ~0x180000;
 	OSCCON |= 0x080000;

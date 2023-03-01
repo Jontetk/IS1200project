@@ -24,39 +24,41 @@ extern char oldsnakepos[2][2];
 
 extern int game_over;
 
-extern int foodPattern[];
+extern int foodPattern[4];
 
-extern int clearPattern[];
+extern int clearPattern[4];
 
-extern int blockPattern[];
+extern int blockPattern[4];
 
-extern int blockplacerPattern[];
+extern int blockplacerPattern[4];
 
-extern int oneclearPattern[];
+extern int oneclearPattern[1];
 
 extern int oldtaildirection;
 
-extern int tail1Pattern[];
+extern int tail1Pattern[4];
 
-extern int tail2Pattern[];
+extern int tail2Pattern[4];
 
-extern int tail3Pattern[];
+extern int tail3Pattern[4];
 
-extern int tail4Pattern[];
+extern int tail4Pattern[4];
 
-extern int tail5Pattern[];
+extern int tail5Pattern[4];
 
-extern int tail6Pattern[];
+extern int tail6Pattern[4];
+
+extern unsigned char displayBuffer[512];
 
 void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[],int mode);
 
-void draw_objects (int draw_snake);
+void draw_objects (int with_snake);
 
 void animate_snake(void);
 
-void display_four_by_four_pattern(int displaypatternx,int displaypatterny,  int pattern[], int mode);
+void display_four_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode);
 
-void display_one_by_four_pattern(int displaypatternx,int displaypatterny, int pattern[], int mode);
+void display_one_by_four_pattern(int coordTopLeft[2], int pattern[], int mode);
 
 void initialize_display(void);
 

@@ -6,6 +6,7 @@ int p1direction = 2;
 int p2direction = 0;
 int clocktimeouts = 0;
 int difficuilty = 10;
+int runtimeouts = 0;
 
 
 
@@ -13,6 +14,7 @@ void user_isr (void){
 	T2CON = 0x0060; //Pause the timer
 	p1direction = get_player_one();
 	p2direction = get_player_two();
+	IFSCLR(0) = 0b1<<19; 
 	T2CON = 0x8060; //Start the timer
 
 }
@@ -24,20 +26,23 @@ int update(void) {
 	if (game_over == 1) {
 		return 0;
 	}
-	while (clocktimeouts <= 4*difficuilty) {
+	while (runtimeouts <= 3) {
 		if(TMR2 == 31250) {
 			clocktimeouts += 1;
 			TMR2 = 0;
 		}
-		if (clocktimeouts%difficuilty == 0 &&  clocktimeouts != 0){		
+		if (clocktimeouts == difficuilty){		
 			move_block_placer(p2direction);
 			animate_snake();
 			draw_objects(0);
 			display_image();
+			runtimeouts += 1;
+			clocktimeouts = 0;
 		}
 
 
 	}
+	runtimeouts = 0;
 	clocktimeouts = 0;
 	TMR2 = 0;
 	return 1;
@@ -50,6 +55,8 @@ int main(void) {
 	initialize_buttons_and_timers();
 	clear_board();
 	initsnake();
+	
+
 	
 	int update_return = 1;
 	while (update_return == 1){

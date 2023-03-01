@@ -15,7 +15,7 @@ int tail4Pattern[] = {0b1000,0b1000,0b1000,0b1000};
 int tail5Pattern[] = {0b1100,0b1100,0b1100,0b1100};
 int tail6Pattern[] = {0b1110,0b1110,0b1110,0b1110};
 
- //512 bytes are in display rom total as 128*32/8 = 512
+ 
 
 
 
@@ -73,7 +73,7 @@ void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[
 			if(yTop/8 != yBottom/8)
 				imagePattern = pattern[patternNum]; 
 			else
-				imagePattern = pattern[patternNum] >> (imageHeight-(yBottom&0x07)) ; // shift up the pattern to mask it correctly
+				imagePattern = pattern[patternNum] >> (3-(yBottom&0x07)) ; // shift up the pattern to mask it correctly
 			if(top)
 				imagePattern =pattern[patternNum]<< ((yTop&0x07)) ;
 			
@@ -82,7 +82,7 @@ void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[
 			if (mode == 0)
 				*pLeft |= (~(maskPattern))& imagePattern;
 			else if(mode == 1)
-				*pLeft &= (~(maskPattern))& imagePattern;
+				*pLeft &= ((maskPattern));
 			else
 				*pLeft |= (~(maskPattern))& imagePattern;
 			
@@ -104,11 +104,23 @@ void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[
 Similar to display pattern but only draws 4x4 areas. 
 */
 void display_four_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode){
-	if(coordTopLeft[0] == 0)
-		coordTopLeft[0] == 0; 
+	
 
 
-	int coordBottomRight[] = {coordTopLeft[0]+3, coordTopLeft[1]+3};
+	int coordBottomRight[2];
+	coordBottomRight[0] = coordTopLeft[0]+3;
+	coordBottomRight[1] = coordTopLeft[1]+3;
+	display_pattern(coordTopLeft, coordBottomRight, pattern, mode);
+
+}
+
+void display_one_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode){
+	
+
+
+	int coordBottomRight[2];
+	coordBottomRight[0] = coordTopLeft[0]+3;
+	coordBottomRight[1] = coordTopLeft[1];
 	display_pattern(coordTopLeft, coordBottomRight, pattern, mode);
 
 }

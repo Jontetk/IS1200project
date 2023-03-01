@@ -23,7 +23,7 @@ void generate_food(void) {
     srand(TMR2);
     int randx = rand() % 31;
     int randy = rand() % 7;
-    while(game_array[randx][randy] != 0 && randx != oldsnakepos[1][0] && randy != oldsnakepos[1][1]){
+    while(game_array[randx][randy] != 0 || (randx == oldsnakepos[1][0] && randy == oldsnakepos[1][1])){
         randx = rand() % 31;
         randy = rand() % 7;
     }
@@ -35,7 +35,7 @@ generate_block_placer(void) {
     srand(TMR2);
     int randx = rand() % 31;
     int randy = rand() % 7;
-    while(game_array[randx][randy] != 0 && randx != oldsnakepos[1][0] && randy != oldsnakepos[1][1]){
+    while(game_array[randx][randy] != 0 || (randx == oldsnakepos[1][0] && randy == oldsnakepos[1][1])){
         randx = rand() % 31;
         randy = rand() % 7;
     }
@@ -62,6 +62,8 @@ void initsnake (void){
     generate_block_placer();
     draw_objects(1);
     display_image();
+
+
 
 
 }
