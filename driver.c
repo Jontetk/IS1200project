@@ -238,7 +238,7 @@ void display_string(int line, char *s) {
 }
 
 /* Function from hello-display*/
-void display_string_update() {
+void display_string_update(char textbuffer[4][16], int invert) {
 	int i, j, k;
 	int c;
 	for(i = 0; i < 4; i++) {
@@ -256,8 +256,12 @@ void display_string_update() {
 			if(c & 0x80)
 				continue;
 			
-			for(k = 0; k < 8; k++)
-				spi_send_recv(font[c*8 + k]);
+			for(k = 0; k < 8; k++){
+				if(invert == i) 
+					spi_send_recv(~font[c*8 + k]);
+				else
+					spi_send_recv(font[c*8 + k]);
+			}	
 		}
 	}
 }
