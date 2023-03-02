@@ -22,7 +22,7 @@ int tail6Pattern[] = {0b1110,0b1110,0b1110,0b1110};
 
 
 /*
-this code section is inspired from funktionen OledFillRect() från https://github.com/chipKIT32/thirdpartylibraries/blob/master/IOShieldOled/utility/OledGrph.c
+Function by Batuhan
 
 Funtion Name: display_rectangle(int[] coordTopLeft, int[] coordBottomRightint pattern[],int mode)
 Arguments: coordTopLeft = top left corner of rectangle to be drawn, coordBottomRight= botttom right corner of rectangle to be drawn
@@ -99,7 +99,7 @@ void display_pattern(int coordTopLeft[2] , int coordBottomRight[2], int pattern[
 }
 
 
-
+/* Function by Batuhan*/
 /*
 Similar to display pattern but only draws 4x4 areas. 
 */
@@ -114,6 +114,7 @@ void display_four_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode)
 
 }
 
+/* Function by Johnathan*/
 void display_one_by_four_pattern(int coordTopLeft[2],  int pattern[], int mode){
 	
 
