@@ -84,20 +84,17 @@ void animate_tail(void) {
         }
         else if (oldtaildirection == 4) {
             if (animated_times == 3) {
-                tailcoords[0] = (oldsnakepos[1][0])*4+1;
-                tailcoords[1] = (oldsnakepos[1][1])*4;
-                display_one_by_four_pattern(tailcoords,oneclearPattern,1);
-                tailcoords[0] = (oldsnakepos[1][0])*4;
+                tailcoords[0] = (oldsnakepos[1][0])*4+3;
                 tailcoords[1] = (oldsnakepos[1][1])*4;
                 display_one_by_four_pattern(tailcoords,oneclearPattern,1);
             }
             else if (animated_times == 2) {
-                tailcoords[0] = (oldsnakepos[1][0])*4-1;  
+                tailcoords[0] = (oldsnakepos[1][0])*4+2;  
                 tailcoords[1] = (oldsnakepos[1][1])*4;
                 display_one_by_four_pattern(tailcoords,oneclearPattern,1);
             }
             else if (animated_times == 1) {
-                tailcoords[0] = (oldsnakepos[1][0])*4-2;
+                tailcoords[0] = (oldsnakepos[1][0])*4+1;
                 tailcoords[1] = (oldsnakepos[1][1])*4;
                 display_one_by_four_pattern(tailcoords,oneclearPattern,1);
             }
