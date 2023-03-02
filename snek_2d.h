@@ -15,6 +15,19 @@ negative numbers don't kill the snake positive numbers do
 4 = snake body moving left
 5 = block
 */
+extern int score;
+
+extern int ponedirection;
+
+extern int ptwodirection;
+
+extern char optionsMenu[4][16];
+
+extern int selectedDifficulty;
+
+extern int selectedLevel;
+
+extern int highscores[3];
 
 extern char blockplacepos[2];
 
