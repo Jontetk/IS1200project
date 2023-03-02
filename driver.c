@@ -157,7 +157,7 @@ static const uint8_t const font[] = {
 	0, 120, 68, 66, 68, 120, 0, 0,
 };
 
-
+/*Function from hello-display*/
 void delay(int cyc) {
 	int i;
 	for(i = cyc; i > 0; i--);

@@ -11,7 +11,8 @@ char game_array[32][8];
 int game_over;
 char placedblockplacers[5][2];
 int number_of_blockplacers = 1;
-
+/*Function by Jonathan*/
+//draws a specified map on the board
 void clear_board(int map) {
     int i;
     int j;
@@ -22,6 +23,7 @@ void clear_board(int map) {
 
 
 }
+/*Function by Jonathan*/
 void generate_food(void) {
     srand(TMR2);
     int randx = rand() % 31;
@@ -34,6 +36,7 @@ void generate_food(void) {
 
 
 }
+/*Function by Jonathan*/
 generate_block_placer(void) {
     srand(TMR2);
     int randx = rand() % 31;
@@ -50,7 +53,7 @@ generate_block_placer(void) {
 }
 
 
-
+/*Function by Jonathan*/
 void initsnake (void){
 
     game_over = 0;
@@ -70,6 +73,7 @@ void initsnake (void){
 
 
 }
+/*Function by Jonathan*/
 void movetail (void) {       
         
         if (game_array[snakepos[1][0]][snakepos[1][1]] == 1) {
@@ -118,6 +122,7 @@ void movetail (void) {
 
 
 }
+/*Function by Jonathan*/
 void checkobstacles (char obstloc[]){
     if (game_array[obstloc[0]][obstloc[1]] != -1)
         movetail();
@@ -138,7 +143,7 @@ void checkobstacles (char obstloc[]){
 
 
 }
-
+/*Function by Jonathan*/
 void movesnake (int direction){
     oldtaildirection = game_array[snakepos[1][0]][snakepos[1][1]];
     oldsnakepos[0][0] = snakepos[0][0];
@@ -260,7 +265,7 @@ void movesnake (int direction){
 
 
 }
-
+/*Function by Jonathan*/
 int checkblockobstacles (char obstloc[]){
     if (game_array[obstloc[0]][obstloc[1]] != 0 || (obstloc[0] == oldsnakepos[1][0]&& obstloc[1]== oldsnakepos[1][1])) 
         return 0;
@@ -268,6 +273,7 @@ int checkblockobstacles (char obstloc[]){
         return 1;
         
 }
+/*Function by Jonathan*/
 void move_block_placer(int direction,int placeblock) {
     if(placeblock == 1){
         if (number_of_blockplacers == 5) {

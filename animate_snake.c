@@ -1,14 +1,14 @@
 #include "snek_2d.h"
 int animated_times = 3;
-//Function by Jonathan
-//animates tail pixel by pixel
+/*Function by Jonathan*/
+/*animates tail pixel by pixel*/
 void animate_tail(void) {
     int tailcoords[2];
     //Checks if tail has moved
     if (oldsnakepos[1][0] != snakepos[1][0] || oldsnakepos[1][1] != snakepos[1][1] ) {
         //Moves the tail by setting checking what way it is moving
         if (oldtaildirection == 1) {
-            
+            //if the tail is moving up use tail patterns to move the tail
             if (animated_times == 3) {
                 tailcoords[0] = (oldsnakepos[1][0])*4;
                 tailcoords[1] = (oldsnakepos[1][1])*4;
@@ -34,6 +34,7 @@ void animate_tail(void) {
             display_four_by_four_pattern(tailcoords,clearPattern,1);
             }
         }
+        //if tail is going to the right draw empty colums where tail was
         else if (oldtaildirection == 2) {
             if (animated_times == 3) {
                 tailcoords[0] = (oldsnakepos[1][0])*4;
@@ -58,6 +59,7 @@ void animate_tail(void) {
 
             
         }
+        //if tail is going down do the same as up
         else if (oldtaildirection == 3) {
             if (animated_times == 3) {
                 (tailcoords[0] = oldsnakepos[1][0])*4;
@@ -86,6 +88,7 @@ void animate_tail(void) {
 
             
         }
+        // the same as right but reversed
         else if (oldtaildirection == 4) {
             if (animated_times == 3) {
                 tailcoords[0] = (oldsnakepos[1][0])*4+3;
@@ -117,13 +120,15 @@ void animate_tail(void) {
 
 
 }
-
+/*Function by Jonathan*/
 void animate_snake(void) {
+    //clear the part where the head will be
     int coordToDraw[2];
     coordToDraw[0] = snakepos[0][0]*4;
     coordToDraw[1] = snakepos[0][1]*4;
     display_four_by_four_pattern(coordToDraw,clearPattern,1);
-     
+     //if snake is moving up spawn blocks in the snake that makes it look like it is moving forward
+     //Does the same for all directions
     if(game_array[snakepos[0][0]][snakepos[0][1]] == 1) {
         coordToDraw[0] = snakepos[0][0]*4;
         coordToDraw[1] = snakepos[0][1]*4+animated_times;
@@ -200,11 +205,12 @@ void animate_snake(void) {
     }
 
 }
-
+/*Function by Jonathan*/ 
 void draw_objects (int with_snake) {
 	int coords[2];
 	int gamey = 0;
 	int gamex = 0;
+    //draws different patterns depending on what is in the game array
 	for (gamex = 0; gamex < 32; gamex++) {
 		for (gamey = 0; gamey < 8 ; gamey++){
 			coords[1] = gamey*4;
