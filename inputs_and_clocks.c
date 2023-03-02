@@ -6,7 +6,15 @@
 /* Function by Batuhan*/
 void initialize_buttons_and_timers(void){
 
-     AD1PCFG = 0xFFFF;// set all ins to digital
+    //  AD1PCFG = 0xFFFF;// set all ins to digital
+
+    // SETUP POTENTIOMETER in RB2
+
+    AD1PCFG = ~(1 << 2); // make analog 
+	TRISBSET = (1 << 2); // set as input
+    
+
+
 
 
     // INITIALIZE EXTERNAL INPUTS for Player inputs    
