@@ -9,6 +9,9 @@ char snakepos[2][2];
 char oldsnakepos[2][2];
 char game_array[32][8];
 int game_over;
+char placedblockplacers[5][2];
+int number_of_blockplacers = 1;
+
 void clear_board(void) {
     int i;
     int j;
@@ -267,6 +270,19 @@ int checkblockobstacles (char obstloc[]){
 }
 void move_block_placer(int direction,int placeblock) {
     if(placeblock == 1){
+        if (number_of_blockplacers == 5) {
+            game_array[placedblockplacers[4][0]][placedblockplacers[4][1]] = 0;
+            number_of_blockplacers = 4;
+        }
+        int i;
+        for (i = 4; i > 0; i++) {
+            placedblockplacers[i][0] = placedblockplacers[i-1][0];
+            placedblockplacers[i][1] = placedblockplacers[i-1][1];
+        }
+        placedblockplacers[0][0] = blockplacepos[0];
+        placedblockplacers[0][1] = blockplacepos[1];
+
+
         game_array[blockplacepos[0]][blockplacepos[1]] = 5;
         generate_block_placer();
     }

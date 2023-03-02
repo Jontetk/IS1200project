@@ -8,9 +8,9 @@ void initialize_buttons_and_timers(void){
 
      AD1PCFG = 0xFFFF;// set all ins to digital
 
-    //TODO INITIALIZE INPUTS & CLOCK AND INTERRUPTS RELATED TO THEM
 
-    // INITIALIZE EXTERNAL INPUTS for Player inputs
+    // INITIALIZE EXTERNAL INPUTS for Player inputs    
+    ODCD = 0x0;
     // OC1 to OC4 corresponds RD[0-3]
     // set the oc[1-4] to digital 
     TRISDSET = 0b1111 <<0;
