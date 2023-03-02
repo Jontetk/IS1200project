@@ -99,4 +99,7 @@ int get_player_one(void);
 
 int get_player_two(void);
 
+
+void display_menu(void);
+
 #endif

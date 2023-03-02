@@ -1,0 +1,4 @@
+update_game.c.o: update_game.c /opt/mcb32tools/include/pic32mx.h \
+ snek_2d.h
+update_game.c /opt/mcb32tools/include/pic32mx.h :
+ snek_2d.h :
