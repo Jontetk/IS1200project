@@ -232,7 +232,8 @@ void draw_objects (int with_snake) {
 
                 }
 		    }
-	}
+	    }
 
 
+    }
 }
