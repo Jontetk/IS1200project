@@ -6,7 +6,7 @@ int difficuilty = 10;
 int runtimeouts = 0;
 
 int score = 0;
-
+/*Function by Jonathan*/
 void game_running (int map) {
     clear_board(map);
 	initsnake();
@@ -31,6 +31,7 @@ void game_running (int map) {
 
 
 }
+/*Function by Jonathan*/
 int update(void) {
 	if (ponedirection == 0) {
 		ponedirection = olddirection;
