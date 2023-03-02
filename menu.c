@@ -3,8 +3,8 @@
 
 char optionsMenu[4][16];
 
-int selectedDifficulty;
-int selectedLevel;
+int selectedDifficulty = 1;
+int selectedLevel =0;
 int highscores[3];
 
 sprintf(optionsMenu[0], "%s", "Play");
@@ -47,7 +47,85 @@ void display_menu(void){
             }
             ponedirection = 0;
         }
-        if()
+        if(placeblock == 1)
+        {   
+            if(userPos == 0)
+            {
+                // START GAME
+                placeblock = 0;
+                game_running(selectedLevel);
+            }
+            else if(userPos == 1)
+            {
+                //Highscore
+                placeblock= 0;
+                display_string_update(highscoreMenu,10);
+                while(1){
+                    if(placeblock ==1)
+                        break;
+                }
+            }
+            else if(userPos == 2)
+            {   //Difficulty
+                placeblock = 0;
+                display_string_update(difficultyMenu,1);
+                while(1){
+                    if(placeblock ==1)
+                        break;
+                    else if(ponedirection != 0){
+                        if(ponedirection == 2)
+                        {   
+                            if(selectedDifficulty != 10)
+                            {
+                                selectedDifficulty++;
+                            }
+                            display_string_update(difficultyMenu, 1);
+                        }
+
+                        if(ponedirection == 4)
+                        {
+                            if(selectedDifficulty != 1)
+                            {
+                                selectedDifficulty--;
+                            }
+                            display_string_update(difficultyMenu, 1);
+                        }
+                        ponedirection = 0;
+                    }
+                    
+                }
+            }
+
+            else if(userPos == 3)
+            {
+                display_string_update(level,1);
+                while(1){
+                    if(placeblock ==1)
+                        break;
+                    else if(ponedirection != 0){
+                        if(ponedirection == 2)
+                        {   
+                            if(selectedDifficulty != 2)
+                            {
+                                selectedDifficulty++;
+                            }
+                            display_string_update(level, 1);
+                        }
+
+                        if(ponedirection == 4)
+                        {
+                            if(selectedDifficulty != 1)
+                            {
+                                selectedDifficulty--;
+                            }
+                            display_string_update(level, 1);
+                        }
+                        ponedirection = 0;
+                    }
+                    
+                }
+            }
+        }
 
     }
 }
