@@ -28,11 +28,26 @@ sprintf(highscoreMenu[3],"%d", highscores[2]);
 
 void display_menu(void){
     int userPos = 0;
+    display_string_update(optionsMenu, userPos);
     while(1){
-        display_string_update(optionsMenu, userPos);
         if(ponedirection != 0){
-            userPos = ponedirection;
+            if(ponedirection == 3)
+            {
+                if(userPos ==3)
+                    userPos = 0;
+                userPos++;
+                display_string_update(optionsMenu, userPos);
+            }
+            if(ponedirection == 1)
+            {
+                if(userPos == 0)
+                    userPos = 3;
+                userPos--;
+                display_string_update(optionsMenu, userPos);
+            }
+            ponedirection = 0;
         }
+        if()
 
     }
 }
