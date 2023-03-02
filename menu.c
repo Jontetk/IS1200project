@@ -64,6 +64,7 @@ void display_menu(void){
                 // START GAME
                 placeblock = 0;
                 game_running(selectedLevel);
+                display_string_update(optionsMenu, userPos);
             }
             else if(userPos == 1)
             {
@@ -74,6 +75,7 @@ void display_menu(void){
                     if(placeblock ==1)
                         break;
                 }
+                display_string_update(optionsMenu, userPos);
             }
             else if(userPos == 2)
             {   //Difficulty
@@ -104,6 +106,7 @@ void display_menu(void){
                     }
                     
                 }
+                display_string_update(optionsMenu, userPos);
             }
 
             else if(userPos == 3)
@@ -134,6 +137,7 @@ void display_menu(void){
                     }
                     
                 }
+                display_string_update(optionsMenu, userPos);
             }
         }
 
