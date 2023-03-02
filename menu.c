@@ -19,7 +19,7 @@ char level[4][16];
 
 char highscoreMenu[4][16];
 
-
+/*Function by Batuhan*/
 void display_menu(void){
     sprintf(optionsMenu[0], "%s", "Play");
     sprintf(optionsMenu[1], "%s", "Highscore");
@@ -67,6 +67,10 @@ void display_menu(void){
                 // START GAME
                 placeblock = 0;
                 game_running(selectedLevel);
+                sprintf(highscoreMenu[0],"%s", "Higscore: ");
+                sprintf(highscoreMenu[1],"%d", highscores[0]);
+                sprintf(highscoreMenu[2],"%d", highscores[1]);
+                sprintf(highscoreMenu[3],"%d", highscores[2]);
                 display_string_update(optionsMenu, userPos);
             }
             else if(userPos == 1)
