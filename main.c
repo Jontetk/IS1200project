@@ -11,7 +11,7 @@ int placeblock = 0;
 int olddirection = 2;
 
 void user_isr (void){
-	olddirection  = p1direction;
+	olddirection  = ponedirection;
 	ponedirection = get_player_one();
 	ptwodirection = get_player_two();
 	if(PORTD &= 0b1 << 7)
