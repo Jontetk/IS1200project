@@ -8,10 +8,10 @@ int selectedLevel =0;
 int highscores[3];
 
 
-char difficultyMenu[2][16];
+char difficultyMenu[4][16];
 
 
-char level[2][16];
+char level[4][16];
 
 
 char highscoreMenu[4][16];
@@ -43,14 +43,16 @@ void display_menu(void){
             {
                 if(userPos ==3)
                     userPos = 0;
-                userPos++;
+                else
+                    userPos++;
                 display_string_update(optionsMenu, userPos);
             }
             if(ponedirection == 1)
             {
                 if(userPos == 0)
                     userPos = 3;
-                userPos--;
+                else
+                    userPos--;
                 display_string_update(optionsMenu, userPos);
             }
             ponedirection = 0;
