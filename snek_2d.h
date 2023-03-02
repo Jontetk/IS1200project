@@ -70,7 +70,7 @@ void display_string_update(void);
 
 void movesnake (int direction); //moves the snake in the specified direction
 
-void move_block_placer(int direction);
+void move_block_placer(int direction,int placeblock);
 
 void initsnake(void);
 

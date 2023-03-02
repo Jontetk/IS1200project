@@ -7,13 +7,15 @@ int p2direction = 0;
 int clocktimeouts = 0;
 int difficuilty = 10;
 int runtimeouts = 0;
-
+int placeblock = 0;
 
 
 void user_isr (void){
 	T2CON = 0x0060; //Pause the timer
 	p1direction = get_player_one();
 	p2direction = get_player_two();
+	if(PORTD &= 0b1 << 7)
+		placeblock = 1;
 	IFSCLR(0) = 0b1<<19; 
 	T2CON = 0x8060; //Start the timer
 
@@ -32,7 +34,8 @@ int update(void) {
 			TMR2 = 0;
 		}
 		if (clocktimeouts == difficuilty){		
-			move_block_placer(p2direction);
+			move_block_placer(p2direction,placeblock);
+			placeblock = 0;
 			p2direction = 0;
 			animate_snake();
 			draw_objects(0);

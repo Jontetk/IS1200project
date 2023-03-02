@@ -265,7 +265,11 @@ int checkblockobstacles (char obstloc[]){
         return 1;
         
 }
-void move_block_placer(int direction) {
+void move_block_placer(int direction,int placeblock) {
+    if(placeblock == 1){
+        game_array[blockplacepos[0]][blockplacepos[1]] = 5;
+        generate_block_placer();
+    }
     char obstlocation[2];
     int obstacle;
 
