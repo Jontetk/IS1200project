@@ -66,7 +66,7 @@ void display_image(void);
 
 void display_string(int line, char *s);
 
-void display_string_update(void);
+void display_string_update(char textbuffer[4][16],int invert);
 
 void movesnake (int direction); //moves the snake in the specified direction
 

@@ -83,11 +83,7 @@ int main(void) {
 		}
 
 	}
-	display_string(0,"You have perished");
-	display_string(1,"You have perished");
-	display_string(2,"You have perished");
-	display_string(3,"You have perished");
-	display_string_update();
+	
 
 	return 0;
 	

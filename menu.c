@@ -25,3 +25,14 @@ sprintf(highscoreMenu[0],"%s", "Higscore: ");
 sprintf(highscoreMenu[1],"%d", highscores[0]);
 sprintf(highscoreMenu[2],"%d", highscores[1]);
 sprintf(highscoreMenu[3],"%d", highscores[2]);
+
+void display_menu(void){
+    int userPos = 0;
+    while(1){
+        display_string_update(optionsMenu, userPos);
+        if(ponedirection != 0){
+            userPos = ponedirection;
+        }
+
+    }
+}
