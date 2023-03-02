@@ -28,17 +28,6 @@ int main(void) {
 	initsnake();
 	
 
-	
-	int update_return = 1;
-	while (update_return == 1){
-		if(TMR2 == 31250) {
-			clocktimeouts += 1;
-			TMR2 = 0;
-		}
-		if (clocktimeouts == difficuilty) {
-			clocktimeouts = 0;
-			TMR2 = 0;
-			update_return = update();
 
 		
 
