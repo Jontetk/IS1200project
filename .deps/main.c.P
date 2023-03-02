@@ -1,2 +1,0 @@
-main.c.o: main.c snek_2d.h /opt/mcb32tools/include/pic32mx.h
-main.c snek_2d.h /opt/mcb32tools/include/pic32mx.h :

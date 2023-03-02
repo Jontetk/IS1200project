@@ -1,6 +1,0 @@
-menu.c.o: menu.c snek_2d.h /opt/mcb32tools/include/string.h \
- /opt/mcb32tools/include/klibc/extern.h \
- /opt/mcb32tools/lib/gcc/mipsel-mcb32-elf/4.9.2/include/stddef.h
-menu.c snek_2d.h /opt/mcb32tools/include/string.h :
- /opt/mcb32tools/include/klibc/extern.h :
- /opt/mcb32tools/lib/gcc/mipsel-mcb32-elf/4.9.2/include/stddef.h :

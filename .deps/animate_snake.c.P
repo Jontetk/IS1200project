@@ -1,2 +1,0 @@
-animate_snake.c.o: animate_snake.c snek_2d.h
-animate_snake.c snek_2d.h :

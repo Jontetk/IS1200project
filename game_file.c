@@ -12,8 +12,7 @@ int game_over;
 char placedblockplacers[5][2];
 int number_of_blockplacers = 1;
 /*Function by Jonathan*/
-//draws a specified map on the board
-void clear_board(int map) {
+void clear_board() {
     int i;
     int j;
     for (i = 0; i < 32; i++){
@@ -25,7 +24,7 @@ void clear_board(int map) {
 }
 /*Function by Jonathan*/
 void generate_food(void) {
-    srand(TMR2);
+    srand(TMR2*selectedDifficulty*highscores[0]);
     int randx = rand() % 31;
     int randy = rand() % 7;
     while(game_array[randx][randy] != 0 || (randx == oldsnakepos[1][0] && randy == oldsnakepos[1][1])){
@@ -38,7 +37,7 @@ void generate_food(void) {
 }
 /*Function by Jonathan*/
 generate_block_placer(void) {
-    srand(TMR2);
+    srand(TMR2*selectedDifficulty*highscores[0]);
     int randx = rand() % 31;
     int randy = rand() % 7;
     while(game_array[randx][randy] != 0 || (randx == oldsnakepos[1][0] && randy == oldsnakepos[1][1])){
@@ -128,10 +127,12 @@ void checkobstacles (char obstloc[]){
         movetail();
     else if (game_array[obstloc[0]][obstloc[1]] == -2){
         generate_block_placer();
+        score += selectedDifficulty*2;
     }
 
     else {
         generate_food();
+        score += selectedDifficulty;
     }
 
     if (game_array[obstloc[0]][obstloc[1]] > 0)

@@ -91,7 +91,7 @@ void move_block_placer(int direction,int placeblock);
 
 void initsnake(void);
 
-void clear_board(int map);
+void clear_board();
 
 void initialize_buttons_and_timers(void);
 

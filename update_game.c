@@ -9,10 +9,10 @@ int score = 0;
 /*Function by Jonathan*/
 void game_running (int map) {
     clear_board(map);
+    score = 0;
+    difficuilty = selectedDifficulty;
 	initsnake();
-	
-
-	
+	    
 	int update_return = 1;
 	while (update_return == 1){
 		if(TMR2 == 31250) {
@@ -27,8 +27,21 @@ void game_running (int map) {
 		}
 
 	}
+    if (score > highscores[0]) {
+        highscores[2] = highscores[1];
+        highscores[1] = highscores[0];
+        highscores[0] = score;
+    }
+    else if (score > highscores[1]) {
+        highscores[2] = highscores[1];
+        highscores[1] = score;
+    }
+    else if (score > highscores[2]) {
+        highscores[2] = score;
 
 
+
+    }
 
 }
 /*Function by Jonathan*/

@@ -17,10 +17,6 @@ void user_isr (void){
 }
 
 
-
-
-
-
 int main(void) {
 	initialize_display();
 	initialize_buttons_and_timers();
