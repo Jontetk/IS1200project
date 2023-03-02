@@ -1,5 +1,6 @@
 {
     "files.associations": {
-        "snake_2d.h": "c"
+        "snake_2d.h": "c",
+        "stdint.h": "c"
     }
 }

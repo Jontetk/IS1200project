@@ -215,8 +215,7 @@ void draw_objects (int with_snake) {
                 display_four_by_four_pattern(coords,foodPattern,0);
 			}
             else if (game_array[gamex][gamey] == 5){
-                display_four_by_four_pattern(coords,clearPattern,1);
-                display_four_by_four_pattern(coords,xPattern,0);
+                display_four_by_four_pattern(coords,blockPattern,0);
             }
             else if (with_snake == 1) {
 			    if ((game_array[gamex][gamey] >= 1 && game_array[gamex][gamey] <= 4) || game_array[gamex][gamey] == 5) {
