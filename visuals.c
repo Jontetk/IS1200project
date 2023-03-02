@@ -7,6 +7,9 @@ int foodPattern[] = {0b0110,0b1111, 0b1101, 0b0110};
 int clearPattern[] = {0b0000,0b0000,0b0000,0b0000};
 int blockPattern[] ={0b1111,0b1111,0b1111,0b1111};
 int blockplacerPattern[] = {0b1111,0b1001,0b1001,0b1111};
+int xPattern[] = {0b1001,0b0110, 0b0110,0b1001};
+
+
 int oneclearPattern[] = {0b0000};
 int tail1Pattern[] = {0b0001,0b0001,0b0001,0b0001};
 int tail2Pattern[] = {0b0011,0b0011,0b0011,0b0011};
