@@ -1,6 +1,9 @@
 #include "snek_2d.h"
 #include <string.h>
 
+
+//ALL FUNCTIONS (except in string.h) are made by Jonathan and Batuhan 
+
 char optionsMenu[4][16];
 
 int selectedDifficulty = 1;
