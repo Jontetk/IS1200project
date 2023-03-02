@@ -121,18 +121,18 @@ void display_menu(void){
                     else if(ponedirection != 0){
                         if(ponedirection == 2)
                         {   
-                            if(selectedDifficulty != 2)
+                            if(selectedLevel != 2)
                             {
-                                selectedDifficulty++;
+                                selectedLevel++;
                             }
                             display_string_update(level, 1);
                         }
 
                         if(ponedirection == 4)
                         {
-                            if(selectedDifficulty != 1)
+                            if(selectedLevel != 1)
                             {
-                                selectedDifficulty--;
+                                selectedLevel--;
                             }
                             display_string_update(level, 1);
                         }
