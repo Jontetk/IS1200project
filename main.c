@@ -2,8 +2,8 @@
 #include "snek_2d.h"
 #include <stdio.h>
 #include <pic32mx.h>
-int p1direction = 2;
-int p2direction = 0;
+int ponedirection = 2;
+int ptwodirection = 0;
 int clocktimeouts = 0;
 int difficuilty = 10;
 int runtimeouts = 0;
@@ -12,8 +12,8 @@ int olddirection = 2;
 
 void user_isr (void){
 	olddirection  = p1direction;
-	p1direction = get_player_one();
-	p2direction = get_player_two();
+	ponedirection = get_player_one();
+	ptwodirection = get_player_two();
 	if(PORTD &= 0b1 << 7)
 		placeblock = 1;
 	IFSCLR(0) = 0b1<<19; 
@@ -24,10 +24,10 @@ void user_isr (void){
 
 
 int update(void) {
-	if (p1direction == 0) {
-		p1direction = olddirection;
+	if (ponedirection == 0) {
+		ponedirection = olddirection;
 	}
-	movesnake(p1direction);
+	movesnake(ponedirection);
 	if (game_over == 1) {
 		return 0;
 	}
@@ -37,9 +37,9 @@ int update(void) {
 			TMR2 = 0;
 		}
 		if (clocktimeouts == difficuilty){		
-			move_block_placer(p2direction,placeblock);
+			move_block_placer(ptwodirection,placeblock);
 			placeblock = 0;
-			p2direction = 0;
+			ptwodirection = 0;
 			animate_snake();
 			draw_objects(0);
 			display_image();

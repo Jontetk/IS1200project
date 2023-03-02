@@ -69,14 +69,14 @@ int get_player_one(void){
 /* Returns numbers corresponding to the direction that player 2 should move*/
 /* Function by Batuhan*/
 int get_player_two(void){
-    int direction2;
+    int directiontwo;
     if(PORTF & (0b1 << 1 )) // BUTTON 1 is used as up
-        direction2 = 1;
+        directiontwo = 1;
     else if(PORTD & (0b1 << 8)) // SW1 is used as right
-        direction2 = 2;
+        directiontwo = 2;
     else if(PORTD & (0b1 <<9)) // SW2 is used as down
-        direction2 = 3;
+        directiontwo = 3;
     else if(PORTD & (0b1 <<10)) // SW3 is used left
-        direction2 = 4;
-    return direction2;
+        directiontwo = 4;
+    return directiontwo;
 }
