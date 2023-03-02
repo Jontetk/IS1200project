@@ -2,6 +2,8 @@
 #include <pic32mx.h> // include chiptkit definitions
 
 
+
+/* Function by Batuhan*/
 void initialize_buttons_and_timers(void){
 
      AD1PCFG = 0xFFFF;// set all ins to digital
@@ -46,7 +48,7 @@ void initialize_buttons_and_timers(void){
 
 
 /* Returns numbers corresponding to the direction that player 1 should move */
-
+/* Function by Batuhan*/
 int get_player_one(void){
     int direction;
     if(PORTD &= 0b1 <<0) // OC1 is used as up
@@ -61,6 +63,7 @@ int get_player_one(void){
 }
 
 /* Returns numbers corresponding to the direction that player 2 should move*/
+/* Function by Batuhan*/
 int get_player_two(void){
     int direction2;
     if(PORTF &= 0b1 << 1 ) // BUTTON 1 is used as up
