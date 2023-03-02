@@ -161,6 +161,8 @@ void delay(int cyc) {
 	for(i = cyc; i > 0; i--);
 }
 
+
+/* Function from hello-display*/
 uint8_t spi_send_recv(uint8_t data) {
 	while(!(SPI2STAT & 0x08));
 	SPI2BUF = data;
@@ -168,6 +170,7 @@ uint8_t spi_send_recv(uint8_t data) {
 	return SPI2BUF;
 }
 
+/* Function from hello-display*/
 void display_init() {
 	DISPLAY_COMMAND_DATA_PORT &= ~DISPLAY_COMMAND_DATA_MASK;
 	delay(10);
@@ -198,7 +201,7 @@ void display_init() {
 	spi_send_recv(0xAF);
 }
 
-
+/* Function from hello-display*/
 void display_image() {
 	int i, j, k;
 	int c;
@@ -217,6 +220,8 @@ void display_image() {
 		}
 	}
 }
+
+/* Function from hello-display*/
 void display_string(int line, char *s) {
 	int i;
 	if(line < 0 || line >= 4)
@@ -231,6 +236,8 @@ void display_string(int line, char *s) {
 		} else
 			textbuffer[line][i] = ' ';
 }
+
+/* Function from hello-display*/
 void display_string_update() {
 	int i, j, k;
 	int c;
@@ -255,6 +262,7 @@ void display_string_update() {
 	}
 }
 
+/* Function from hello-display*/
 void initialize_display(void) {
 	/* Set up peripheral bus clock */
 	OSCCON &= ~0x180000;
