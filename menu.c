@@ -5,6 +5,7 @@ char optionsMenu[4][16];
 
 int selectedDifficulty;
 int selectedLevel;
+int highscores[3];
 
 sprintf(optionsMenu[0], "%s", "Play");
 sprintf(optionsMenu[1], "%s", "Highscore");
