@@ -8,22 +8,25 @@ int clocktimeouts = 0;
 int difficuilty = 10;
 int runtimeouts = 0;
 int placeblock = 0;
-
+int olddirection = 2;
 
 void user_isr (void){
-	T2CON = 0x0060; //Pause the timer
+	olddirection  = p1direction;
 	p1direction = get_player_one();
 	p2direction = get_player_two();
 	if(PORTD &= 0b1 << 7)
 		placeblock = 1;
 	IFSCLR(0) = 0b1<<19; 
-	T2CON = 0x8060; //Start the timer
+
 
 }
 
 
 
 int update(void) {
+	if (p1direction == 0) {
+		p1direction = olddirection;
+	}
 	movesnake(p1direction);
 	if (game_over == 1) {
 		return 0;
@@ -80,6 +83,11 @@ int main(void) {
 		}
 
 	}
+	display_string("You have perished",0);
+	display_string("You have perished",2);
+	display_string("You have perished",3);
+	display_string("You have perished",4);
+	display_string_update();
 
 	return 0;
 	
