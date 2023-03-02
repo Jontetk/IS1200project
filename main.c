@@ -1,9 +1,9 @@
 #include "snek_2d.h"
-#include <stdio.h>
 #include <pic32mx.h>
 int ponedirection = 2;
 int ptwodirection = 0;
-
+int placeblock = 0;
+int olddirection = 2;
 
 void user_isr (void){
 	olddirection  = ponedirection;

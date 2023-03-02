@@ -1,6 +1,7 @@
 #include "snek_2d.h"
 int animated_times = 3;
-
+//Function by Jonathan
+//
 void animate_tail(void) {
     int tailcoords[2];
     if (oldsnakepos[1][0] != snakepos[1][0] || oldsnakepos[1][1] != snakepos[1][1] ) {

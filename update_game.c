@@ -1,12 +1,14 @@
+#include <pic32mx.h>
+#include "snek_2d.h"
+
 int clocktimeouts = 0;
 int difficuilty = 10;
 int runtimeouts = 0;
-int placeblock = 0;
-int olddirection = 2;
+
 int score = 0;
 
 void game_running (int map) {
-    clear_board(int map);
+    clear_board(map);
 	initsnake();
 	
 

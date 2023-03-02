@@ -17,6 +17,10 @@ negative numbers don't kill the snake positive numbers do
 */
 extern int score;
 
+extern int placeblock;
+
+extern int olddirection;
+
 extern int ponedirection;
 
 extern int ptwodirection;
