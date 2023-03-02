@@ -1,11 +1,14 @@
 #include "snek_2d.h"
 int animated_times = 3;
 //Function by Jonathan
-//
+//animates tail pixel by pixel
 void animate_tail(void) {
     int tailcoords[2];
+    //Checks if tail has moved
     if (oldsnakepos[1][0] != snakepos[1][0] || oldsnakepos[1][1] != snakepos[1][1] ) {
+        //Moves the tail by setting checking what way it is moving
         if (oldtaildirection == 1) {
+            
             if (animated_times == 3) {
                 tailcoords[0] = (oldsnakepos[1][0])*4;
                 tailcoords[1] = (oldsnakepos[1][1])*4;

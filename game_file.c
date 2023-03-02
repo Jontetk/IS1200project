@@ -12,7 +12,7 @@ int game_over;
 char placedblockplacers[5][2];
 int number_of_blockplacers = 1;
 
-void clear_board(void) {
+void clear_board(int map) {
     int i;
     int j;
     for (i = 0; i < 32; i++){
