@@ -36,6 +36,8 @@ extern int oneclearPattern[1];
 
 extern int oldtaildirection;
 
+extern int xPattern[]; 
+
 extern int tail1Pattern[4];
 
 extern int tail2Pattern[4];
