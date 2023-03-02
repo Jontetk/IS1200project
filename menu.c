@@ -1,19 +1,26 @@
 #include "snek_2d.h"
 #include <string.h>
 
-char options[4][16];
-int selected_difficulty;
-int selected_level;
+char optionsMenu[4][16];
 
-sprintf(options[0], "%s", "Play");
-sprintf(options[1], "%s", "Highscore");
-sprintf(options[2],"%s", "Level");
-sprintf(options[3],"%s", "Difficulty");
+int selectedDifficulty;
+int selectedLevel;
 
-char difficulty[2][16];
-sprintf(difficulty[0],"%s", "Difficulty: ");
-sprintf(difficulty[1],"%d", selected_difficulty);
+sprintf(optionsMenu[0], "%s", "Play");
+sprintf(optionsMenu[1], "%s", "Highscore");
+sprintf(optionsMenu[2],"%s", "Level");
+sprintf(optionsMenu[3],"%s", "Difficulty");
+
+char difficultyMenu[2][16];
+sprintf(difficultyMenu[0],"%s", "Difficulty: ");
+sprintf(difficultyMenu[1],"%d", selectedDifficulty);
 
 char level[2][16];
 sprintf(level[0],"%s", "Level: ");
-sprintf(difficulty[1],"%d", selected_level);
+sprintf(level[1],"%d", selectedLevel);
+
+char highscoreMenu[4][16];
+sprintf(highscoreMenu[0],"%s", "Higscore: ");
+sprintf(highscoreMenu[1],"%d", highscores[0]);
+sprintf(highscoreMenu[2],"%d", highscores[1]);
+sprintf(highscoreMenu[3],"%d", highscores[2]);
