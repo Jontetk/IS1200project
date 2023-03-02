@@ -23,13 +23,13 @@ char highscoreMenu[4][16];
 void display_menu(void){
     sprintf(optionsMenu[0], "%s", "Play");
     sprintf(optionsMenu[1], "%s", "Highscore");
-    sprintf(optionsMenu[2],"%s", "Level");
+    sprintf(optionsMenu[2],"%s", "NOT IMPLEMENTED:");
     sprintf(optionsMenu[3],"%s", "Difficulty");
 
     sprintf(difficultyMenu[0],"%s", "Difficulty: ");
     sprintf(difficultyMenu[1],"%d", selectedDifficulty);
 
-    sprintf(level[0],"%s", "Level: ");
+    sprintf(level[0],"%s", "NOT IMPLEMENTED: ");
     sprintf(level[1],"%d", selectedLevel);
 
     sprintf(highscoreMenu[0],"%s", "Higscore: ");
@@ -80,7 +80,7 @@ void display_menu(void){
                 }
                 display_string_update(optionsMenu, userPos);
             }
-            else if(userPos == 2)
+            else if(userPos == 3)
             {   //Difficulty
                 placeblock = 0;
                 display_string_update(difficultyMenu,1);
@@ -112,7 +112,7 @@ void display_menu(void){
                 display_string_update(optionsMenu, userPos);
             }
 
-            else if(userPos == 3)
+            else if(userPos == 2)
             {
                 display_string_update(level,1);
                 while(1){
