@@ -24,6 +24,8 @@
 /*Local variabels*/
 char textbuffer[4][16];
 unsigned char displayBuffer[512]; 
+
+//Variable from hello display
 static const uint8_t const font[] = {
 	0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0,
