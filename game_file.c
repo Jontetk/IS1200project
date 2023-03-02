@@ -275,7 +275,7 @@ void move_block_placer(int direction,int placeblock) {
             number_of_blockplacers = 4;
         }
         int i;
-        for (i = 4; i > 0; i++) {
+        for (i = 4; i > 0; i--) {
             placedblockplacers[i][0] = placedblockplacers[i-1][0];
             placedblockplacers[i][1] = placedblockplacers[i-1][1];
         }
